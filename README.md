@@ -10,6 +10,21 @@ the system NetFS framework (for `ShareMounter`); SwiftPM adds it for you.
 
 ![Stash's WebUI inside Loupe](https://raw.githubusercontent.com/ampire5/Loupe/main/docs/images/stash.webp)
 
+## Open a server item on the Mac
+
+Use `scenePaths(id:)` when you only need file paths. Apply `StashPathMap.resolve(_:)` to each candidate. After mounting a share, refresh the mount list and resolve the original path again. Keep unmapped paths available for a mapping prompt.
+
+```mermaid
+flowchart LR
+    A[Scene paths] --> B{Resolve path}
+    B -->|local| C[Open URL]
+    B -->|needsMount| D[Mount SMB share]
+    D -->|Refresh mounts| B
+    B -->|unmapped| E[Ask for a prefix rule]
+```
+
+[Roadmap](ROADMAP.md)
+
 ## Products
 
 - `StashKit`: the GraphQL client (`StashClient`), scene details for display (`StashSceneDetails`,
@@ -88,7 +103,7 @@ invented content.
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ampire5/StashKit.git", from: "0.1.0"),
+    .package(url: "https://github.com/ampire5/StashKit.git", from: "0.3.0"),
 ],
 // in your target:
 dependencies: [.product(name: "StashKit", package: "StashKit"), .product(name: "StashKitUI", package: "StashKit")]
